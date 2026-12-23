@@ -132,7 +132,6 @@
   .c-devices  { grid-column: span 5; }
   .c-fatora   { grid-column: span 7; grid-row: span 2; }
   .c-shots    { grid-column: span 5; }
-  .c-bid      { grid-column: span 12; }
   .c-plugin   { grid-column: span 3; }
   .c-exp      { grid-column: span 7; }
   .c-tools    { grid-column: span 5; }
@@ -149,16 +148,6 @@
   .shot-row img { width: 100%; border-radius: 7px; border: 1px solid var(--card-line); }
   .row-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 
-  .bid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.35rem; align-items: start; }
-  .arrows li { position: relative; padding: .3rem 0 .3rem 1.6rem; color: var(--text); font-weight: 600; }
-  .arrows li::before {
-    content: ""; position: absolute; left: 0; top: .95em; width: .9rem; height: 2px; background: var(--saffron);
-  }
-  .arrows li::after {
-    content: ""; position: absolute; left: .45rem; top: calc(.95em - 3px); width: 7px; height: 7px;
-    border-top: 2px solid var(--saffron); border-right: 2px solid var(--saffron); transform: rotate(45deg);
-  }
-
   .dashes li { position: relative; padding-left: 1.2rem; }
   .dashes li + li { margin-top: .5rem; }
   .dashes li::before { content: ""; position: absolute; left: 0; top: .75em; width: .55rem; height: 2px; background: var(--muted); }
@@ -170,13 +159,10 @@
   .icon { width: 2.6rem; height: 2.6rem; color: var(--saffron); }
 
   /* ---------- motion that answers the pointer ---------- */
-  .drag { transform-box: fill-box; transform-origin: center; transform: rotate(-5deg); }
   .card { transition: border-color .2s; }
   .card:hover { border-color: #34426B; }
   @media (prefers-reduced-motion: no-preference) {
     .c-map:hover .route { animation: travel .9s linear infinite; }
-    .drag { transition: transform .45s cubic-bezier(.3,.8,.3,1); }
-    .c-bid:hover .drag { transform: translate(88px, 24px) rotate(0deg); }
   }
   @keyframes travel { to { stroke-dashoffset: -18; } }
 
@@ -211,7 +197,6 @@
     .bento > .c-name, .bento > .c-years, .bento > .c-plugin, .bento > .c-third { grid-column: span 6; }
   }
   @media (max-width: 560px) {
-    .bid { grid-template-columns: minmax(0, 1fr); }
     .nav .btn-line { display: none; }
   }
 </style>
@@ -226,7 +211,6 @@
       <a class="nav-name" href="#top" id="top">Mahmoud <span>Al Mokhtar</span></a>
       <ul class="nav-links">
         <li><a class="plain" href="#fatora">Fatora</a></li>
-        <li><a class="plain" href="#bidradar">BidRadar</a></li>
         <li><a class="plain" href="#experience">Experience</a></li>
         <li><a class="plain" href="#toolbox">Toolbox</a></li>
       </ul>
@@ -242,7 +226,6 @@
       <h1>Hi, I'm Mahmoud.</h1>
       <p>I'm a front-end engineer. For <b>3+ years</b> I've built web and cross-platform mobile apps with Angular, TypeScript, Ionic and Capacitor.</p>
       <p>At MaktApp I work on <b>Fatora</b>, a payment platform for the Qatari market, across its iOS, Android and web apps.</p>
-      <p>I also led the front end of <b>BidRadar</b>, a tender intelligence platform for Saudi Arabia, through its first production release.</p>
       <div class="hero-actions">
         <a class="btn btn-solid" href="#contact">Get in touch</a>
         <a class="btn btn-line" href="assets/Mahmoud_AlMokhtar-CV.pdf" download>Download CV</a>
@@ -259,23 +242,20 @@
 
     <section class="card c-map">
       <div class="art">
-        <svg viewBox="0 0 520 250" role="img" aria-label="Lines from Damascus to Doha and Riyadh">
+        <svg viewBox="0 0 520 250" role="img" aria-label="A line from Damascus to Doha">
           <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#26314F"/></pattern></defs>
           <rect width="520" height="250" fill="url(#dots)"/>
           <circle cx="126" cy="62" r="34" fill="none" stroke="#26314F"/><circle cx="126" cy="62" r="62" fill="none" stroke="#1E2843"/>
           <path class="route" d="M126 62Q300 40 430 172" fill="none" stroke="#FFC24B" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
-          <path class="route" d="M126 62Q200 150 334 182" fill="none" stroke="#6FE3C8" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
           <circle cx="126" cy="62" r="7" fill="#F2F4FA"/>
           <circle cx="430" cy="172" r="6" fill="#FFC24B"/>
-          <circle cx="334" cy="182" r="6" fill="#6FE3C8"/>
           <g font-family="Figtree, sans-serif" font-size="14" font-weight="700" fill="#F2F4FA">
             <text x="126" y="36" text-anchor="middle">Damascus</text>
             <text x="444" y="177">Doha</text>
-            <text x="334" y="210" text-anchor="middle">Riyadh</text>
           </g>
         </svg>
       </div>
-      <p>I work remotely from <b>Damascus, Syria</b>. The products I build are used further south: Fatora in <span class="num">Qatar</span>, BidRadar in <span class="num">Saudi Arabia</span>.</p>
+      <p>I work remotely from <b>Damascus, Syria</b>. The product I work on, Fatora, is used further south, in <span class="num">Qatar</span>.</p>
     </section>
 
     <section class="card c-name center">
@@ -318,33 +298,6 @@
         <img src="assets/fatora-store.jpg" width="222" height="296" loading="lazy" alt="Fatora online store screen">
       </div>
       <p>Invoicing, point of sale and online store: three sides of Fatora, from its store listing.</p>
-    </section>
-
-    <section class="card c-bid" id="bidradar">
-      <div class="bid">
-        <div style="display:grid;gap:.9rem">
-          <div class="art">
-            <svg viewBox="0 0 300 150" role="img" aria-label="A three-column board of tender cards">
-              <g fill="#1B2542"><rect x="14" y="14" width="82" height="122" rx="6"/><rect x="109" y="14" width="82" height="122" rx="6"/><rect x="204" y="14" width="82" height="122" rx="6"/></g>
-              <g fill="#3A4670"><rect x="22" y="24" width="40" height="5" rx="2.500"/><rect x="117" y="24" width="34" height="5" rx="2.500"/><rect x="212" y="24" width="44" height="5" rx="2.500"/></g>
-              <g fill="#2B3760"><rect x="22" y="38" width="66" height="24" rx="4"/><rect x="22" y="68" width="66" height="24" rx="4"/><rect x="22" y="98" width="66" height="24" rx="4"/><rect x="117" y="38" width="66" height="24" rx="4"/><rect x="212" y="38" width="66" height="24" rx="4"/><rect x="212" y="68" width="66" height="24" rx="4"/></g>
-              <rect class="drag" x="124" y="74" width="66" height="24" rx="4" fill="#FFC24B"/>
-            </svg>
-          </div>
-          <p class="meta">Angular, TypeScript, Tailwind CSS, ApexCharts, Angular CDK</p>
-        </div>
-        <div style="display:grid;gap:.9rem">
-          <h2>BidRadar</h2>
-          <p>A B2B SaaS platform for tender intelligence in Saudi Arabia. I led the front end and helped set its direction: I wrote the PRD, chose the stack and planned a <span class="num">six-phase</span> roadmap. The first production release shipped with:</p>
-          <ul class="arrows">
-            <li>Tender discovery</li>
-            <li>Kanban-style tender management</li>
-            <li>Analytics</li>
-            <li>Competitor intelligence</li>
-            <li>Notifications</li>
-          </ul>
-        </div>
-      </div>
     </section>
 
     <section class="card c-exp" id="experience">
@@ -420,7 +373,6 @@
         <h3>On this page</h3>
         <ul>
           <li><a href="#fatora">Fatora</a></li>
-          <li><a href="#bidradar">BidRadar</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="assets/Mahmoud_AlMokhtar-CV.pdf" download>Download CV</a></li>
         </ul>
